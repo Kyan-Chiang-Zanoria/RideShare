@@ -14,4 +14,25 @@ public class station {
         wPassengers = new ArrayList<Passenger>();
         cPassengers = new ArrayList<Passenger>();
     }
+
+
+    public int getID(){
+        return ID;
+    }
+
+    public ArrayList<car> getCars(){
+        return cars;
+    }
+
+    public ArrayList<Passenger> getWPassengers(){
+        return wPassengers;
+    }
+
+    public ArrayList<Passenger> getCPassengers(){
+        return cPassengers;
+    }
+
+
+
+
 }

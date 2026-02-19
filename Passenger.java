@@ -16,7 +16,7 @@ public class Passenger{
 
     }
 
-    public int destination(){
+    public int getDestination(){
         return destination;
 
     }

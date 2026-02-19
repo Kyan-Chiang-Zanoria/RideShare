@@ -21,5 +21,10 @@ public class Passenger{
 
     }
 
+    public String toString(){
+
+        return "Starting Location: " + start_loc + " Destination: " + destination;
+    }
+
 
 }

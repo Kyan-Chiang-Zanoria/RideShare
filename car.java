@@ -1,10 +1,15 @@
+import java.util.ArrayList;
 public class car {
     private int start_loc;
     private int dest;
+    private int current_pos;
+    private ArrayList<Passenger> passengers;
 
     public car(){
         start_loc = (int)((Math.random() +1) * 32);
+        current_pos = start_loc;
         dest = (int)((Math.random() +1) * 32);
+        passengers = new ArrayList<Passenger>();
     }
 
     public int getStart_Loc(){
@@ -14,4 +19,44 @@ public class car {
     public int getDest(){
         return dest;
     }
+
+    public int getCurrent_Pos(){
+        return current_pos;
+    }
+
+    public ArrayList<Passenger> getPassengers(){
+        return passengers;
+    }
+    
+    public void addPassenger(Passenger s){
+        passengers.add(s);
+    }
+
+    public String printPassengers(){
+        String PassengerConstructor = "";
+        for(int i = 0; i < passengers.size(); i ++){
+            Passenger myPassenger = passengers.get(i);
+            PassengerConstructor += myPassenger.toString() + " ";
+
+        }
+        return PassengerConstructor;
+    }
+
+    public void removePassenger(Passenger s){
+        passengers.remove(s);
+    }
+
+    public void move(){
+        if(dest > current_pos){
+            current_pos++;
+        }else{
+            current_pos--;
+        }
+    }
+
+    public String toString(){
+        return "Starting Location: " + start_loc + " Destination: " + dest + " Current Position: " + printPassengers();
+    }
+
+
 }

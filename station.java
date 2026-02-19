@@ -6,13 +6,12 @@ public class station {
     private ArrayList<Passenger> wPassengers;
     private ArrayList<Passenger> cPassengers;
 
-    public station(){
+    public station(ArrayList<Passenger> myWaiting, ArrayList<Passenger> myComplete){
         ID = ID_Gen;
         ID_Gen ++;
         cars = new ArrayList<car>();
-        cars = new ArrayList<car>();
-        wPassengers = new ArrayList<Passenger>();
-        cPassengers = new ArrayList<Passenger>();
+        wPassengers = myWaiting;
+        cPassengers = myComplete;
     }
 
 
@@ -32,6 +31,9 @@ public class station {
         return cPassengers;
     }
 
+    public void exchange(){
+
+    }
 
 
 

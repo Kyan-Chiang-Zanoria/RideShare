@@ -27,6 +27,11 @@ public class car {
     public ArrayList<Passenger> getPassengers(){
         return passengers;
     }
+
+    public int getPassengerAmount(){
+        return passengers.size();
+    }
+
     
     public void addPassenger(Passenger s){
         passengers.add(s);

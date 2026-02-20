@@ -1,11 +1,14 @@
-import java.util.*;
 public class Passenger{
     private int start_loc;
     private int destination;
+    private static int ID_Gen = 0; 
+    private int ID;
 
     public Passenger(){
         start_loc = (int)((Math.random() +1) * 32);
         destination = (int)((Math.random() +1) * 32);
+        ID = ID_Gen;
+        ID_Gen++;
         if(destination == start_loc){
             destination = (int)((Math.random() +1) * 32);
         }
@@ -21,9 +24,14 @@ public class Passenger{
 
     }
 
+    public int getID(){
+        return ID;
+    }
+
+
     public String toString(){
 
-        return "Starting Location: " + start_loc + " Destination: " + destination;
+        return "Starting Location: " + start_loc + " Destination: " + destination + " ID: " + ID;
     }
 
 

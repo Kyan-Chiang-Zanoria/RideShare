@@ -62,7 +62,52 @@ public class station {
                 }
             }
         }
-    } 
+    }
+    
+    public void addCar(car myCar){
+        cars.add(myCar);
+    }
+
+    public void removeCar(car myCar){
+        cars.remove(myCar);
+    }
+
+
+    public String printWPassengers(){
+        String PassengerConstructor = "";
+        for(int i = 0; i < wPassengers.size(); i ++){
+            Passenger myPassenger = wPassengers.get(i);
+            PassengerConstructor += myPassenger.toString() + " ";
+
+        }
+        return PassengerConstructor;
+    }
+
+    public String printCPassengers(){
+        String PassengerConstructor = "";
+        for(int i = 0; i < cPassengers.size(); i ++){
+            Passenger myPassenger = cPassengers.get(i);
+            PassengerConstructor += myPassenger.toString() + " ";
+
+        }
+        return PassengerConstructor;
+    }
+
+    public String printCars(){
+        String PassengerConstructor = "";
+        for(int i = 0; i < cars.size(); i ++){
+            car myCar = cars.get(i);
+            PassengerConstructor += myCar.toString() + " ";
+
+        }
+        return PassengerConstructor;
+    }
+
+
+    public String toString(){
+        return "ID: " + ID + " Wating Passengers: " + printWPassengers() + " Completed Passengers: " + printCPassengers() + " Cars: " + printCars();
+
+    }
 
 
 

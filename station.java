@@ -50,7 +50,7 @@ public class station {
         }
     }
 
-public void parkCar(){
+    public void parkCar(){
      for(int i = 0; i < cars.size(); i++){
         car c = cars.get(i);
         if(c.getDest() == c.getCurrent_Pos()){
@@ -59,10 +59,10 @@ public void parkCar(){
                 c.removePassenger(p.getID());
                 wPassengers.add(p);
 
+                }
             }
         }
-     }
-} 
+    } 
 
 
 

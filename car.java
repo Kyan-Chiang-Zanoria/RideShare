@@ -42,8 +42,13 @@ public class car {
         return PassengerConstructor;
     }
 
-    public void removePassenger(Passenger s){
-        passengers.remove(s);
+    public void removePassenger(int myID){
+        for(int i = 0; i < passengers.size(); i++){
+            Passenger s = passengers.get(i);
+            if(s.getID() == myID){
+                passengers.remove(s);
+            }
+        }
     }
 
     public void move(){

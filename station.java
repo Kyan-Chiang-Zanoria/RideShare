@@ -32,8 +32,37 @@ public class station {
     }
 
     public void exchange(){
+        for(int i = 0; i < cars.size(); i++){
+            car c = cars.get(i);
+            for(int j = 0; j < (c.getPassengers()).size(); j++){
+                    Passenger p = (c.getPassengers()).get(j);
+                    if(p.getDestination() == c.getCurrent_Pos()){
+                        c.removePassenger(p.getID());
+                        cPassengers.add(p);
+                    }
 
+                }
+            if(c.getPassengerAmount() < 3){
+                c.addPassenger(wPassengers.get(0));
+                wPassengers.remove(wPassengers.get(0));
+                
+            }
+        }
     }
+
+public void parkCar(){
+     for(int i = 0; i < cars.size(); i++){
+        car c = cars.get(i);
+        if(c.getDest() == c.getCurrent_Pos()){
+            for(int j = 0; j < (c.getPassengers()).size(); j++){
+                Passenger p = (c.getPassengers()).get(j);
+                c.removePassenger(p.getID());
+                wPassengers.add(p);
+
+            }
+        }
+     }
+} 
 
 
 

@@ -6,14 +6,12 @@ public class station {
     private ArrayList<Passenger> wPassengers;
     private ArrayList<Passenger> cPassengers;
 
-    public station(ArrayList<Passenger> myWaiting, ArrayList<Passenger> myComplete){
+    public station(ArrayList<Passenger> myWaiting, ArrayList<Passenger> myComplete, ArrayList<car> cars){
         ID = ID_Gen;
         ID_Gen ++;
-        cars = new ArrayList<car>();
         wPassengers = myWaiting;
         cPassengers = myComplete;
     }
-
 
     public int getID(){
         return ID;
@@ -40,12 +38,10 @@ public class station {
                         c.removePassenger(p.getID());
                         cPassengers.add(p);
                     }
-
                 }
             if(c.getPassengerAmount() < 3){
                 c.addPassenger(wPassengers.get(0));
-                wPassengers.remove(wPassengers.get(0));
-                
+                wPassengers.remove(wPassengers.get(0));   
             }
         }
     }
@@ -58,7 +54,6 @@ public class station {
                 Passenger p = (c.getPassengers()).get(j);
                 c.removePassenger(p.getID());
                 wPassengers.add(p);
-
                 }
             }
         }
@@ -78,7 +73,6 @@ public class station {
         for(int i = 0; i < wPassengers.size(); i ++){
             Passenger myPassenger = wPassengers.get(i);
             PassengerConstructor += myPassenger.toString() + " ";
-
         }
         return PassengerConstructor;
     }
@@ -88,7 +82,6 @@ public class station {
         for(int i = 0; i < cPassengers.size(); i ++){
             Passenger myPassenger = cPassengers.get(i);
             PassengerConstructor += myPassenger.toString() + " ";
-
         }
         return PassengerConstructor;
     }
@@ -98,17 +91,12 @@ public class station {
         for(int i = 0; i < cars.size(); i ++){
             car myCar = cars.get(i);
             PassengerConstructor += myCar.toString() + " ";
-
         }
         return PassengerConstructor;
     }
 
-
     public String toString(){
         return "ID: " + ID + " Wating Passengers: " + printWPassengers() + " Completed Passengers: " + printCPassengers() + " Cars: " + printCars();
-
     }
-
-
 
 }

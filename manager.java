@@ -1,24 +1,31 @@
 import java.util.ArrayList;
 public class manager {
-    public ArrayList<station> stations;
-    public ArrayList<car> allCars;
-    public ArrayList<Passenger> allPass;
+    private ArrayList<station> stations;
+    private ArrayList<car> allCars;
+    private ArrayList<Passenger> allPass;
+    private boolean done;
+    
 
     public manager(){
-        ArrayList<station> stations = new ArrayList<station>();
-        ArrayList<car> allCars = new ArrayList<car>();
-        ArrayList<Passenger> allPass = new ArrayList<Passenger>();
+        stations = new ArrayList<station>();
+        allCars = new ArrayList<car>();
+        allPass = new ArrayList<Passenger>();
+        done = false;
         int carNum = (int)((Math.random() * (40 - 20 + 1)))+ 20;
         int passNum = (int)((Math.random() * (50 - 20 + 1)))+ 20;
-        for(int i = 0; i <= carNum; i++){
+        for(int i = 0; i < carNum; i++){
                 car c = new car();
                 allCars.add(c);
             }
 
-        for(int i = 0; i <= passNum; i++){
+        for(int i = 0; i < passNum; i++){
                 Passenger p = new Passenger();
                 allPass.add(p);
             }
+    }
+
+    public ArrayList<Passenger> getAllPass(){
+        return allPass;
     }
 
     public void createStations(){
@@ -26,7 +33,7 @@ public class manager {
         for(int i = 0; i <= 31; i++){
             ArrayList<car> c = new ArrayList<car>();
             ArrayList<Passenger> p = new ArrayList<Passenger>();
-            for(int j = 0; j < allCars.size(); j++){
+            for(int j = 0; j < allCars.size(); j--){
                 car car = allCars.get(j);
                 if(car.getStart_Loc() == i){
                     allCars.remove(car);
@@ -51,28 +58,7 @@ public class manager {
     
     }
 
-    public void moveCars(){
-    for(int i = 0; i <= 31; i++){
-        station s = stations.get(i);
-        ArrayList<car> cars = s.getCars();
-        ArrayList<car> c = new ArrayList<car>();
-        for(int j = 0; j < cars.size(); j++){
-            car car = cars.get(j);
-            cars.remove(car);
-            allCars.add(car);
-        }
-        for(int j = 0; j < allCars.size(); j++){
-                car car = allCars.get(j);
-                if(car.getStart_Loc() == i){
-                    allCars.remove(car);
-                    c.add(car);
-                }
-            }
-
-
-
-        }
-    }
+    
 
 
     public void exchange(){
@@ -116,6 +102,19 @@ public class manager {
 
         return StationsConstr;
     }
+
+
+    public void isDone(){
+        if(allCars.size() == 0){
+            done = true;
+        }
+    }
+
+    public boolean getDone(){
+        return done;
+    }
+
+    
 
 
 

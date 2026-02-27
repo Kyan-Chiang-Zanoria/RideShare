@@ -5,12 +5,15 @@ public class station {
     private ArrayList<car> cars;
     private ArrayList<Passenger> wPassengers;
     private ArrayList<Passenger> cPassengers;
+    private ArrayList<car> parked;
 
-    public station(ArrayList<Passenger> myWaiting, ArrayList<car> cars){
+    public station(ArrayList<Passenger> myWaiting, ArrayList<car> myCars){
+        cars = myCars;
         ID = ID_Gen;
         ID_Gen ++;
         wPassengers = myWaiting;
         cPassengers = new ArrayList<Passenger>();
+        parked = new ArrayList<car>();
     }
 
     public int getID(){
@@ -29,6 +32,10 @@ public class station {
         return cPassengers;
     }
 
+
+    public ArrayList<car> getParked(){
+        return parked;
+    }
     public void removeCars(){
         for(int i = 0; i < cars.size(); i++){
             car car = cars.get(i);
@@ -41,22 +48,22 @@ public class station {
     public void exchange(){
         for(int i = 0; i < cars.size(); i++){
             car c = cars.get(i);
-            for(int j = 0; j < (c.getPassengers()).size(); j++){
+            for(int j = 0; j < (c.getPassengers()).size(); j--){
                     Passenger p = (c.getPassengers()).get(j);
                     if(p.getDestination() == c.getCurrent_Pos()){
                         c.removePassenger(p.getID());
                         cPassengers.add(p);
                     }
                 }
-            if(c.getPassengerAmount() < 3){
-                c.addPassenger(wPassengers.get(0));
-                wPassengers.remove(wPassengers.get(0));   
+            while(c.getPassengerAmount() < 3 && wPassengers.size() > 0){
+                Passenger next = wPassengers.remove(0);
+                c.addPassenger(next);
             }
         }
     }
 
     public void parkCar(){
-     for(int i = 0; i < cars.size(); i++){
+     for(int i = 0; i < cars.size(); i--){
         car c = cars.get(i);
         if(c.getDest() == c.getCurrent_Pos()){
             for(int j = 0; j < (c.getPassengers()).size(); j++){
@@ -65,6 +72,9 @@ public class station {
                 wPassengers.add(p);
                 }
             }
+            parked.add(c);
+            cars.remove(c);
+
         }
     }
 

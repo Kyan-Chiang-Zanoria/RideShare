@@ -6,9 +6,9 @@ public class car {
     private ArrayList<Passenger> passengers;
 
     public car(){
-        start_loc = (int)((Math.random() +1) * 32);
+        start_loc = (int)((Math.random()) * 32);
         current_pos = start_loc;
-        dest = (int)((Math.random() +1) * 32);
+        dest = (int)((Math.random()) * 32);
         passengers = new ArrayList<Passenger>();
     }
 
@@ -48,7 +48,7 @@ public class car {
     }
 
     public void removePassenger(int myID){
-        for(int i = 0; i < passengers.size(); i++){
+        for(int i = 0; i < passengers.size(); i--){
             Passenger s = passengers.get(i);
             if(s.getID() == myID){
                 passengers.remove(s);
@@ -59,13 +59,13 @@ public class car {
     public void move(){
         if(dest > current_pos){
             current_pos++;
-        }else{
+        }else if(dest<current_pos){
             current_pos--;
         }
     }
 
     public String toString(){
-        return "Starting Location: " + start_loc + " Destination: " + dest + " Current Position: " + printPassengers();
+        return "Starting Location: " + start_loc + " Destination: " + dest + " Current Position: " + current_pos+ " Passengers: " + printPassengers();
     }
 
 

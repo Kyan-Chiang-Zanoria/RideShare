@@ -5,12 +5,15 @@ public class Passenger{
     private int ID;
 
     public Passenger(){
-        start_loc = (int)((Math.random() +1) * 32);
-        destination = (int)((Math.random() +1) * 32);
+        start_loc = (int)((Math.random()) * 32);
+        destination = (int)((Math.random()) * 32);
         ID = ID_Gen;
         ID_Gen++;
         if(destination == start_loc){
-            destination = (int)((Math.random() +1) * 32);
+            while(destination != start_loc){
+                destination = (int)((Math.random()) * 32);
+            }
+            
         }
     }
 

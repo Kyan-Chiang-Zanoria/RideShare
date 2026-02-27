@@ -6,11 +6,11 @@ public class station {
     private ArrayList<Passenger> wPassengers;
     private ArrayList<Passenger> cPassengers;
 
-    public station(ArrayList<Passenger> myWaiting, ArrayList<Passenger> myComplete, ArrayList<car> cars){
+    public station(ArrayList<Passenger> myWaiting, ArrayList<car> cars){
         ID = ID_Gen;
         ID_Gen ++;
         wPassengers = myWaiting;
-        cPassengers = myComplete;
+        cPassengers = new ArrayList<Passenger>();
     }
 
     public int getID(){
@@ -27,6 +27,15 @@ public class station {
 
     public ArrayList<Passenger> getCPassengers(){
         return cPassengers;
+    }
+
+    public void removeCars(){
+        for(int i = 0; i < cars.size(); i++){
+            car car = cars.get(i);
+            cars.remove(car);
+
+        }
+
     }
 
     public void exchange(){
@@ -58,6 +67,7 @@ public class station {
             }
         }
     }
+
     
     public void addCar(car myCar){
         cars.add(myCar);

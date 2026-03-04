@@ -6,9 +6,9 @@ public class car {
     private ArrayList<Passenger> passengers;
 
     public car(){
-        start_loc = (int)((Math.random()) * 32);
+        start_loc = (int)((Math.random()) * 31);
         current_pos = start_loc;
-        dest = (int)((Math.random()) * 32);
+        dest = (int)((Math.random()) * 31);
         passengers = new ArrayList<Passenger>();
     }
 
@@ -39,16 +39,17 @@ public class car {
 
     public String printPassengers(){
         String PassengerConstructor = "";
-        for(int i = 0; i < passengers.size(); i ++){
+        for (int i = passengers.size() - 1; i >= 0; i--) {
             Passenger myPassenger = passengers.get(i);
             PassengerConstructor += myPassenger.toString() + " ";
+     
 
         }
         return PassengerConstructor;
     }
 
     public void removePassenger(int myID){
-        for(int i = 0; i < passengers.size(); i--){
+        for(int i = passengers.size() - 1; i >= 0; i--){
             Passenger s = passengers.get(i);
             if(s.getID() == myID){
                 passengers.remove(s);

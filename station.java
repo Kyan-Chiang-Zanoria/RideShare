@@ -37,9 +37,10 @@ public class station {
         return parked;
     }
     public void removeCars(){
-        for(int i = 0; i < cars.size(); i++){
+        for (int i = cars.size() - 1; i >= 0; i--) {
             car car = cars.get(i);
             cars.remove(car);
+            
 
         }
 
@@ -48,12 +49,13 @@ public class station {
     public void exchange(){
         for(int i = 0; i < cars.size(); i++){
             car c = cars.get(i);
-            for(int j = 0; j < (c.getPassengers()).size(); j--){
+            for (int j = (c.getPassengers()).size() - 1; j >= 0; j--) {
                     Passenger p = (c.getPassengers()).get(j);
                     if(p.getDestination() == c.getCurrent_Pos()){
                         c.removePassenger(p.getID());
                         cPassengers.add(p);
                     }
+                    
                 }
             while(c.getPassengerAmount() < 3 && wPassengers.size() > 0){
                 Passenger next = wPassengers.remove(0);
@@ -62,18 +64,22 @@ public class station {
         }
     }
 
+
+
+
     public void parkCar(){
-     for(int i = 0; i < cars.size(); i--){
+     for (int i = cars.size() - 1; i >= 0; i--) {
         car c = cars.get(i);
         if(c.getDest() == c.getCurrent_Pos()){
-            for(int j = 0; j < (c.getPassengers()).size(); j++){
+            for (int j = (c.getPassengers()).size() - 1; j >= 0; j--) {
                 Passenger p = (c.getPassengers()).get(j);
                 c.removePassenger(p.getID());
                 wPassengers.add(p);
+                
                 }
+                parked.add(c);
+                cars.remove(c);
             }
-            parked.add(c);
-            cars.remove(c);
 
         }
     }
@@ -116,7 +122,7 @@ public class station {
     }
 
     public String toString(){
-        return "ID: " + ID + " Wating Passengers: " + printWPassengers() + " Completed Passengers: " + printCPassengers() + " Cars: " + printCars();
+        return "ID: " + ID + " Wating Passengers: " + wPassengers.size() + " Completed Passengers: " + cPassengers.size() + " Cars: " + cars.size();
     }
 
 }

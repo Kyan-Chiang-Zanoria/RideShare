@@ -3,16 +3,15 @@ public class manager {
     private ArrayList<station> stations;
     private ArrayList<car> allCars;
     private ArrayList<Passenger> allPass;
-    private boolean done;
+  
     
 
-    public manager(){
+    public manager(int myCarNum){
         stations = new ArrayList<station>();
         allCars = new ArrayList<car>();
         allPass = new ArrayList<Passenger>();
-        done = false;
-        int carNum = (int)((Math.random() * (40 - 20 + 1)))+ 20;
-        int passNum = (int)((Math.random() * (50 - 20 + 1)))+ 20;
+        int carNum = myCarNum;
+        int passNum = 50;
         for(int i = 0; i < carNum; i++){
                 car c = new car();
                 allCars.add(c);
@@ -33,17 +32,18 @@ public class manager {
         for(int i = 0; i <= 31; i++){
             ArrayList<car> c = new ArrayList<car>();
             ArrayList<Passenger> p = new ArrayList<Passenger>();
-            for(int j = 0; j < allCars.size(); j--){
+            for (int j = allCars.size() - 1; j >= 0; j--) {
                 car car = allCars.get(j);
                 if(car.getStart_Loc() == i){
-                    allCars.remove(car);
+                    allCars.remove(j);
                     c.add(car);
+                    
                 }
             }
-            for(int k = 0; k < allPass.size(); k ++){
+            for (int k = allPass.size() - 1; k >= 0; k--) {
                 Passenger passenger = allPass.get(k);
                 if(passenger.getStart_Loc() == i){
-                    allPass.remove(passenger);
+                    allPass.remove(k);
                     p.add(passenger);
                 }
             }
@@ -71,24 +71,27 @@ public class manager {
 
 
 
-    public void move(){
-    for(int i = 0; i < stations.size(); i++){
-        ArrayList<car> movingCar = new ArrayList<car>();
-        station station = stations.get(i);
-        for(int j = 0; j < (station.getCars()).size(); j--){
-            car car = (station.getCars()).get(j);
-            car.move();
-            movingCar.add(car);
-            (station.getCars()).remove(car);
-        }
-        station.removeCars();
-        for(int k = 0; k < movingCar.size(); k--){
-            car car = movingCar.get(k);
-            allCars.add(car);
-            movingCar.remove(car);
+    public void redistributeCars() {
+        ArrayList<car> movedCars = new ArrayList<car>();
+        for (int i = 0; i < stations.size(); i++) {
+            station s = stations.get(i);
+            ArrayList<car> stationCars = s.getCars();
+            for (int j = stationCars.size() - 1; j >= 0; j--) {
+                car c = stationCars.get(j);
+                movedCars.add(c);
+                stationCars.remove(j);
             }
         }
+        for (int i = 0; i < movedCars.size(); i++) {
+            movedCars.get(i).move();
+        }
+        for (int i = 0; i < movedCars.size(); i++) {
+            car c = movedCars.get(i);
+            int newPosition = c.getCurrent_Pos();
+            stations.get(newPosition).addCar(c);
+        }
     }
+
 
     public ArrayList<station> getStations(){
         return stations;
@@ -104,14 +107,20 @@ public class manager {
     }
 
 
-    public void isDone(){
-        if(allCars.size() == 0){
-            done = true;
+    public boolean isDone() {
+        boolean anyCarsLeft = false;
+        for (int i = 0; i < stations.size(); i++) {
+            if (stations.get(i).getCars().size() > 0) {
+                anyCarsLeft = true;
+            }
         }
-    }
 
-    public boolean getDone(){
-        return done;
+    return !anyCarsLeft;
+}
+
+
+    public ArrayList<car> returnAllCars(){
+        return allCars;
     }
 
     
